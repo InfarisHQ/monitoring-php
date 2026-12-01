@@ -12,7 +12,7 @@ final class Config
 {
     public function __construct(
         public readonly string $apiKey,
-        public readonly string $apiUrl = 'https://api.ipulse.one',
+        public readonly string $apiUrl = 'https://api.infaris.com',
         public readonly ?string $environment = null,
         public readonly ?string $serviceName = null,
         /** Share of requests (0..1) whose spans are sent; request lines are always sent. */
@@ -54,7 +54,7 @@ final class Config
 
         $values = [
             'apiKey' => $env('INFARIS_MONITORING_API_KEY', 'PULSEGUARD_API_KEY', 'GUARD_API_KEY') ?? '',
-            'apiUrl' => rtrim($env('INFARIS_MONITORING_API_URL', 'PULSEGUARD_API_URL') ?? 'https://api.ipulse.one', '/'),
+            'apiUrl' => rtrim($env('INFARIS_MONITORING_API_URL', 'PULSEGUARD_API_URL') ?? 'https://api.infaris.com', '/'),
             'environment' => $env('INFARIS_MONITORING_ENVIRONMENT', 'PULSEGUARD_ENVIRONMENT', 'APP_ENV'),
             'serviceName' => $env('INFARIS_MONITORING_SERVICE_NAME', 'PULSEGUARD_SERVICE_NAME', 'OTEL_SERVICE_NAME'),
             'traceSampleRate' => (float) ($env('INFARIS_MONITORING_TRACE_SAMPLE_RATE', 'PULSEGUARD_TRACE_SAMPLE_RATE') ?? 1.0),
